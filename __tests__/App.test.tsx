@@ -50,10 +50,6 @@ jest.mock('../storage/scanRepository', () => ({
   addScan: jest.fn().mockResolvedValue(true),
 }));
 
-jest.mock('../utils/duplicateWarning', () => ({
-  isDuplicateWarningEnabled: () => true,
-}));
-
 jest.mock('react-native-toast-message', () => {
   const React = require('react');
   const component = () => React.createElement('div');

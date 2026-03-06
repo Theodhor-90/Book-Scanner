@@ -2,13 +2,13 @@ import { useEffect, useRef, useCallback } from 'react';
 import * as Haptics from 'expo-haptics';
 import { Audio } from 'expo-av';
 import Toast from 'react-native-toast-message';
-
-const hapticEnabled = true;
-const soundEnabled = true;
-const toastEnabled = true;
-const duplicateWarningEnabled = true;
+import { useSettings } from '../contexts/SettingsContext';
 
 export function useScanFeedback(): { triggerFeedback: (isbn: string) => void } {
+  const { hapticFeedback, scanSound } = useSettings();
+  const settingsRef = useRef({ hapticFeedback, scanSound });
+  settingsRef.current = { hapticFeedback, scanSound };
+
   const soundRef = useRef<Audio.Sound | null>(null);
 
   useEffect(() => {
@@ -36,23 +36,21 @@ export function useScanFeedback(): { triggerFeedback: (isbn: string) => void } {
   }, []);
 
   const triggerFeedback = useCallback((isbn: string) => {
-    if (hapticEnabled) {
+    if (settingsRef.current.hapticFeedback) {
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     }
 
-    if (soundEnabled && soundRef.current) {
+    if (settingsRef.current.scanSound && soundRef.current) {
       soundRef.current.replayAsync();
     }
 
-    if (toastEnabled) {
-      Toast.show({
-        type: 'success',
-        text1: 'ISBN Scanned',
-        text2: isbn,
-        position: 'bottom',
-        visibilityTime: 2000,
-      });
-    }
+    Toast.show({
+      type: 'success',
+      text1: 'ISBN Scanned',
+      text2: isbn,
+      position: 'bottom',
+      visibilityTime: 2000,
+    });
   }, []);
 
   return { triggerFeedback };

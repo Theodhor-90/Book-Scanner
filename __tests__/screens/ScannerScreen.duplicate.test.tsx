@@ -4,10 +4,17 @@
 
 let capturedOnIsbnScanned: ((isbn: string) => void) | null = null;
 
-const mockIsDuplicateWarningEnabled = jest.fn().mockReturnValue(true);
+const mockSettings = {
+  hapticFeedback: true,
+  scanSound: true,
+  duplicateWarning: true,
+  setHapticFeedback: jest.fn(),
+  setScanSound: jest.fn(),
+  setDuplicateWarning: jest.fn(),
+};
 
-jest.mock('../../utils/duplicateWarning', () => ({
-  isDuplicateWarningEnabled: () => mockIsDuplicateWarningEnabled(),
+jest.mock('../../contexts/SettingsContext', () => ({
+  useSettings: () => mockSettings,
 }));
 
 jest.mock('react-native', () => ({
@@ -77,7 +84,7 @@ describe('ScannerScreen duplicate detection', () => {
     jest.clearAllMocks();
     capturedOnIsbnScanned = null;
     capturedBadgeCount = undefined;
-    mockIsDuplicateWarningEnabled.mockReturnValue(true);
+    mockSettings.duplicateWarning = true;
   });
 
   afterEach(() => {
@@ -88,7 +95,7 @@ describe('ScannerScreen duplicate detection', () => {
     (getAllScans as jest.Mock).mockResolvedValue([
       { id: 'x', isbn: '9780306406157', timestamp: '2026-01-01T00:00:00.000Z' },
     ]);
-    mockIsDuplicateWarningEnabled.mockReturnValue(true);
+    mockSettings.duplicateWarning = true;
 
     await act(async () => {
       render(<ScannerScreen />);
@@ -106,7 +113,7 @@ describe('ScannerScreen duplicate detection', () => {
     (getAllScans as jest.Mock).mockResolvedValue([
       { id: 'x', isbn: '9780306406157', timestamp: '2026-01-01T00:00:00.000Z' },
     ]);
-    mockIsDuplicateWarningEnabled.mockReturnValue(true);
+    mockSettings.duplicateWarning = true;
 
     await act(async () => {
       render(<ScannerScreen />);
@@ -124,7 +131,7 @@ describe('ScannerScreen duplicate detection', () => {
     (getAllScans as jest.Mock).mockResolvedValue([
       { id: 'x', isbn: '9780306406157', timestamp: '2026-01-01T00:00:00.000Z' },
     ]);
-    mockIsDuplicateWarningEnabled.mockReturnValue(false);
+    mockSettings.duplicateWarning = false;
 
     await act(async () => {
       render(<ScannerScreen />);
@@ -142,7 +149,7 @@ describe('ScannerScreen duplicate detection', () => {
     (getAllScans as jest.Mock).mockResolvedValue([
       { id: 'x', isbn: '9780306406157', timestamp: '2026-01-01T00:00:00.000Z' },
     ]);
-    mockIsDuplicateWarningEnabled.mockReturnValue(true);
+    mockSettings.duplicateWarning = true;
 
     await act(async () => {
       render(<ScannerScreen />);
@@ -167,7 +174,7 @@ describe('ScannerScreen duplicate detection', () => {
     (getAllScans as jest.Mock).mockResolvedValue([
       { id: 'x', isbn: '9780306406157', timestamp: '2026-01-01T00:00:00.000Z' },
     ]);
-    mockIsDuplicateWarningEnabled.mockReturnValue(true);
+    mockSettings.duplicateWarning = true;
 
     await act(async () => {
       render(<ScannerScreen />);

@@ -1,0 +1,10 @@
+- **`hooks/useScanFeedback.ts`** — Modified: removed 4 hardcoded flags (`hapticEnabled`, `soundEnabled`, `toastEnabled`, `duplicateWarningEnabled`); added `useSettings` import; added `settingsRef` pattern for stable callback identity; haptic guard reads `settingsRef.current.hapticFeedback`, sound guard reads `settingsRef.current.scanSound`; toast call now unconditional
+- **`screens/ScannerScreen.tsx`** — Modified: replaced `isDuplicateWarningEnabled` import with `useSettings` import; added `const { duplicateWarning } = useSettings()`; replaced `isDuplicateWarningEnabled()` call with `duplicateWarning` boolean; added `duplicateWarning` to `handleIsbnScanned` dependency array
+- **`utils/duplicateWarning.ts`** — Deleted: stub file removed, no consumers remain
+- **`__tests__/scanFeedback.test.ts`** — Modified: added `jest.mock('../contexts/SettingsContext')` returning all-true defaults
+- **`__tests__/screens/ScannerScreen.duplicate.test.tsx`** — Modified: replaced `mockIsDuplicateWarningEnabled`/`utils/duplicateWarning` mock with mutable `mockSettings` + `jest.mock('../../contexts/SettingsContext')`; updated `beforeEach` and per-test assignments
+- **`__tests__/screens/ScannerScreen.integration.test.tsx`** — Modified: same mock replacement as duplicate.test.tsx
+- **`__tests__/screens/ScannerScreen.duplicateIndicator.test.tsx`** — Modified: same mock replacement as duplicate.test.tsx
+- **`__tests__/screens/ScannerScreen.persist.test.tsx`** — Modified: added `jest.mock('../../contexts/SettingsContext')` returning all-true defaults with setter stubs
+- **`__tests__/screens/ScannerScreen.hydration.test.tsx`** — Modified: added `jest.mock('../../contexts/SettingsContext')` returning all-true defaults with setter stubs
+- **`__tests__/App.test.tsx`** — Modified: removed stale `jest.mock('../utils/duplicateWarning')` that referenced the deleted file

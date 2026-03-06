@@ -57,6 +57,17 @@ jest.mock('react-native-toast-message', () => {
   return component;
 });
 
+jest.mock('../../contexts/SettingsContext', () => ({
+  useSettings: () => ({
+    hapticFeedback: true,
+    scanSound: true,
+    duplicateWarning: true,
+    setHapticFeedback: jest.fn(),
+    setScanSound: jest.fn(),
+    setDuplicateWarning: jest.fn(),
+  }),
+}));
+
 import React from 'react';
 import { render, act } from '@testing-library/react';
 import ScannerScreen from '../../screens/ScannerScreen';

@@ -4,10 +4,17 @@
 
 let capturedOnIsbnScanned: ((isbn: string) => void) | null = null;
 
-const mockIsDuplicateWarningEnabled = jest.fn().mockReturnValue(true);
+const mockSettings = {
+  hapticFeedback: true,
+  scanSound: true,
+  duplicateWarning: true,
+  setHapticFeedback: jest.fn(),
+  setScanSound: jest.fn(),
+  setDuplicateWarning: jest.fn(),
+};
 
-jest.mock('../../utils/duplicateWarning', () => ({
-  isDuplicateWarningEnabled: () => mockIsDuplicateWarningEnabled(),
+jest.mock('../../contexts/SettingsContext', () => ({
+  useSettings: () => mockSettings,
 }));
 
 jest.mock('react-native', () => ({
@@ -78,7 +85,7 @@ describe('ScannerScreen integration', () => {
     jest.clearAllMocks();
     capturedOnIsbnScanned = null;
     capturedBadgeCount = undefined;
-    mockIsDuplicateWarningEnabled.mockReturnValue(true);
+    mockSettings.duplicateWarning = true;
   });
 
   afterEach(() => {
@@ -153,7 +160,7 @@ describe('ScannerScreen integration', () => {
     (getAllScans as jest.Mock).mockResolvedValue([
       { id: 'x', isbn: '9780306406157', timestamp: '2026-01-01T00:00:00.000Z' },
     ]);
-    mockIsDuplicateWarningEnabled.mockReturnValue(true);
+    mockSettings.duplicateWarning = true;
 
     await act(async () => {
       render(<ScannerScreen />);
@@ -177,7 +184,7 @@ describe('ScannerScreen integration', () => {
     (getAllScans as jest.Mock).mockResolvedValue([
       { id: 'x', isbn: '9780306406157', timestamp: '2026-01-01T00:00:00.000Z' },
     ]);
-    mockIsDuplicateWarningEnabled.mockReturnValue(false);
+    mockSettings.duplicateWarning = false;
 
     await act(async () => {
       render(<ScannerScreen />);
@@ -238,7 +245,7 @@ describe('ScannerScreen integration', () => {
   it('does not add ISBN to in-memory set when addScan fails', async () => {
     (getAllScans as jest.Mock).mockResolvedValue([]);
     (addScan as jest.Mock).mockResolvedValueOnce(false).mockResolvedValue(true);
-    mockIsDuplicateWarningEnabled.mockReturnValue(true);
+    mockSettings.duplicateWarning = true;
 
     await act(async () => {
       render(<ScannerScreen />);

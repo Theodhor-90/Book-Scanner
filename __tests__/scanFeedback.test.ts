@@ -27,6 +27,14 @@ jest.mock('react-native-toast-message', () => ({
 
 jest.mock('../assets/sounds/scan-beep.mp3', () => 'mock-sound-asset');
 
+jest.mock('../contexts/SettingsContext', () => ({
+  useSettings: () => ({
+    hapticFeedback: true,
+    scanSound: true,
+    duplicateWarning: true,
+  }),
+}));
+
 import { renderHook, act } from '@testing-library/react';
 import * as Haptics from 'expo-haptics';
 import { Audio } from 'expo-av';

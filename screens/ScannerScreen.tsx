@@ -6,7 +6,7 @@ import { useCameraPermissionFlow } from '../hooks/useCameraPermissionFlow';
 import { useIsbnScanner } from '../hooks/useIsbnScanner';
 import { useScanFeedback } from '../hooks/useScanFeedback';
 import { getAllScans, addScan } from '../storage/scanRepository';
-import { isDuplicateWarningEnabled } from '../utils/duplicateWarning';
+import { useSettings } from '../contexts/SettingsContext';
 import CameraViewfinder from '../components/CameraViewfinder';
 import PermissionDeniedFallback from '../components/PermissionDeniedFallback';
 import ScanCounterBadge from '../components/ScanCounterBadge';
@@ -15,6 +15,7 @@ export default function ScannerScreen() {
   const { permissionStatus } = useCameraPermissionFlow();
   const isFocused = useIsFocused();
   const { triggerFeedback } = useScanFeedback();
+  const { duplicateWarning } = useSettings();
   const [scanCount, setScanCount] = useState(0);
   const duplicateScanIdRef = useRef(0);
   const [lastDuplicate, setLastDuplicate] = useState<{ isbn: string; scanId: number } | null>(null);
@@ -52,7 +53,7 @@ export default function ScannerScreen() {
   }, [lastDuplicate]);
 
   const handleIsbnScanned = useCallback((isbn: string) => {
-    if (isDuplicateWarningEnabled() && historyIsbnSetRef.current.has(isbn)) {
+    if (duplicateWarning && historyIsbnSetRef.current.has(isbn)) {
       duplicateScanIdRef.current += 1;
       setLastDuplicate({ isbn, scanId: duplicateScanIdRef.current });
       return;
@@ -65,7 +66,7 @@ export default function ScannerScreen() {
         historyIsbnSetRef.current.add(isbn);
       }
     });
-  }, [triggerFeedback]);
+  }, [triggerFeedback, duplicateWarning]);
 
   const { processBarcode } = useIsbnScanner(handleIsbnScanned);
 
