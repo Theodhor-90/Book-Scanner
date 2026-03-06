@@ -1,0 +1,3 @@
+- **`package.json`** (modified) — Added `expo-dev-client: ~55.0.11` to `dependencies`
+- **`package-lock.json`** (modified, auto-generated) — Lock file updated with `expo-dev-client` and 7 transitive packages
+- All verification commands passed: dependency present in `package.json`, `npx expo config --type public` succeeded, dev server started without errors
