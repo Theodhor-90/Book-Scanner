@@ -1,0 +1,143 @@
+{
+  "project": "book-scanner",
+  "currentMilestone": "m01",
+  "milestones": {
+    "m01": {
+      "status": "in_progress",
+      "planning": {
+        "iteration": 1,
+        "totalAttempts": 1,
+        "tiebreakerUsed": false
+      },
+      "currentPhase": "p01",
+      "phases": {
+        "p01": {
+          "status": "spec_locked",
+          "planning": {
+            "iteration": 1,
+            "totalAttempts": 1,
+            "tiebreakerUsed": false
+          },
+          "currentTask": null,
+          "tasks": {
+            "t01": {
+              "status": "pending",
+              "planning": {
+                "iteration": 0,
+                "totalAttempts": 0,
+                "tiebreakerUsed": false
+              },
+              "implementation": {
+                "iteration": 0,
+                "totalAttempts": 0,
+                "tiebreakerUsed": false
+              }
+            },
+            "t02": {
+              "status": "pending",
+              "planning": {
+                "iteration": 0,
+                "totalAttempts": 0,
+                "tiebreakerUsed": false
+              },
+              "implementation": {
+                "iteration": 0,
+                "totalAttempts": 0,
+                "tiebreakerUsed": false
+              }
+            },
+            "t03": {
+              "status": "pending",
+              "planning": {
+                "iteration": 0,
+                "totalAttempts": 0,
+                "tiebreakerUsed": false
+              },
+              "implementation": {
+                "iteration": 0,
+                "totalAttempts": 0,
+                "tiebreakerUsed": false
+              }
+            },
+            "t04": {
+              "status": "pending",
+              "planning": {
+                "iteration": 0,
+                "totalAttempts": 0,
+                "tiebreakerUsed": false
+              },
+              "implementation": {
+                "iteration": 0,
+                "totalAttempts": 0,
+                "tiebreakerUsed": false
+              }
+            },
+            "t05": {
+              "status": "pending",
+              "planning": {
+                "iteration": 0,
+                "totalAttempts": 0,
+                "tiebreakerUsed": false
+              },
+              "implementation": {
+                "iteration": 0,
+                "totalAttempts": 0,
+                "tiebreakerUsed": false
+              }
+            }
+          }
+        },
+        "p02": {
+          "status": "pending",
+          "planning": {
+            "iteration": 0,
+            "totalAttempts": 0,
+            "tiebreakerUsed": false
+          },
+          "currentTask": null,
+          "tasks": {}
+        },
+        "p03": {
+          "status": "pending",
+          "planning": {
+            "iteration": 0,
+            "totalAttempts": 0,
+            "tiebreakerUsed": false
+          },
+          "currentTask": null,
+          "tasks": {}
+        }
+      }
+    },
+    "m02": {
+      "status": "pending",
+      "planning": {
+        "iteration": 0,
+        "totalAttempts": 0,
+        "tiebreakerUsed": false
+      },
+      "currentPhase": null,
+      "phases": {}
+    },
+    "m03": {
+      "status": "pending",
+      "planning": {
+        "iteration": 0,
+        "totalAttempts": 0,
+        "tiebreakerUsed": false
+      },
+      "currentPhase": null,
+      "phases": {}
+    },
+    "m04": {
+      "status": "pending",
+      "planning": {
+        "iteration": 0,
+        "totalAttempts": 0,
+        "tiebreakerUsed": false
+      },
+      "currentPhase": null,
+      "phases": {}
+    }
+  }
+}

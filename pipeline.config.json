@@ -1,0 +1,18 @@
+{
+  "project": "book-scanner",
+  "masterPlanFile": "master-plan.md",
+  "levels": {
+    "milestone": {
+      "agents": { "creator": "opus", "challenger": "opus", "tiebreaker": "opus" }
+    },
+    "phase": {
+      "agents": { "creator": "opus", "challenger": "opus", "tiebreaker": "opus" }
+    },
+    "task": {
+      "agents": { "creator": "opus", "challenger": "opus", "tiebreaker": "opus" }
+    },
+    "implementation": {
+      "agents": { "creator": "opus", "challenger": "opus", "tiebreaker": "opus" }
+    }
+  }
+}
