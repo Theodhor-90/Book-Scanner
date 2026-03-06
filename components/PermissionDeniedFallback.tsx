@@ -29,8 +29,8 @@ const styles = StyleSheet.create({
     fontSize: 16,
   },
   button: {
-    marginTop: 20,
-    paddingVertical: 12,
+    marginTop: 24,
+    paddingVertical: 16,
     paddingHorizontal: 24,
     borderRadius: 8,
   },

@@ -102,7 +102,7 @@ const styles = StyleSheet.create({
   },
   timestamp: {
     fontSize: 14,
-    marginTop: 4,
+    marginTop: 8,
   },
   clearAllText: {
     fontSize: 16,

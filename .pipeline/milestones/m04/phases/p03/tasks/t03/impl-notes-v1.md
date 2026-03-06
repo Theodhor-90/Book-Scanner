@@ -1,0 +1,5 @@
+- **`screens/SettingsScreen.tsx`** — Modified: `sectionHeader.fontSize` 13→14, `sectionHeader.marginBottom` 12→16, `row.paddingVertical` 14→16, `rowTextContainer.marginRight` 12→16, `rowSubtitle.marginTop` 2→8
+- **`components/ScanCounterBadge.tsx`** — Modified: `text.fontSize` 18→20
+- **`components/PermissionDeniedFallback.tsx`** — Modified: `button.marginTop` 20→24, `button.paddingVertical` 12→16
+- **`screens/HistoryScreen.tsx`** — Modified: `timestamp.marginTop` 4→8
+- **`__tests__/spacing/spacingNormalization.test.ts`** — Created: 11 tests verifying all corrected values plus comprehensive regression tests scanning all source files for 8px grid and type scale conformance

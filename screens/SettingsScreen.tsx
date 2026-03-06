@@ -56,22 +56,22 @@ const styles = StyleSheet.create({
     paddingTop: 24,
   },
   sectionHeader: {
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: '600',
     textTransform: 'uppercase',
     letterSpacing: 0.5,
-    marginBottom: 12,
+    marginBottom: 16,
   },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingVertical: 14,
+    paddingVertical: 16,
     borderBottomWidth: 1,
   },
   rowTextContainer: {
     flex: 1,
-    marginRight: 12,
+    marginRight: 16,
   },
   rowLabel: {
     fontSize: 16,
@@ -79,6 +79,6 @@ const styles = StyleSheet.create({
   },
   rowSubtitle: {
     fontSize: 14,
-    marginTop: 2,
+    marginTop: 8,
   },
 });

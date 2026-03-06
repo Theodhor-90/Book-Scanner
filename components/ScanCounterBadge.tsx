@@ -28,7 +28,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
   },
   text: {
-    fontSize: 18,
+    fontSize: 20,
     fontWeight: 'bold',
   },
 });
