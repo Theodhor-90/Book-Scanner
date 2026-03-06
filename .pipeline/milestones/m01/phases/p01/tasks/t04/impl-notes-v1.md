@@ -1,0 +1,3 @@
+- **`package.json`** — Modified: added `eslint` (^9.39.3) and `eslint-config-expo` (^55.0.0) to devDependencies; added `"lint": "expo lint"` script
+- **`eslint.config.js`** — Created: ESLint flat config using `eslint-config-expo/flat` preset with ignores for `dist/*`, `ios/*`, `android/*`
+- **`package-lock.json`** — Auto-updated by npm (255 packages added)
