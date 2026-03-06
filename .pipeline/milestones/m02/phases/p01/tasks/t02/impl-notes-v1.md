@@ -1,0 +1,1 @@
+- **`screens/ScannerScreen.tsx`** (modified) — Added `useCallback` import from `react`; defined `handleBarcodeDetected` callback memoized with `useCallback` that calls `console.log('Barcode detected:', barcodeValue)`; passed it as `onBarcodeDetected` prop to `<CameraViewfinder>`
