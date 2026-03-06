@@ -1,0 +1,2 @@
+- **`package.json`** — modified: added `@react-native-async-storage/async-storage` dependency
+- **`storage/scanRepository.ts`** — created: exports five async functions (`getAllScans`, `addScan`, `deleteScan`, `clearAllScans`, `hasIsbn`) backed by AsyncStorage under key `@book-scanner/scans`, using `expo-crypto` for UUID generation and `ScanRecord` from `types/scan.ts`
