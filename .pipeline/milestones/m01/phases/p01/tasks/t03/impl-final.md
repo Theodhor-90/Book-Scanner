@@ -1,0 +1,1 @@
+- **`app.json`** (modified) — Added `ios.bundleIdentifier: "com.bookscanner.app"`, `ios.infoPlist.NSCameraUsageDescription` with rationale string, `android.package: "com.bookscanner.app"`, `android.permissions: ["CAMERA"]`
