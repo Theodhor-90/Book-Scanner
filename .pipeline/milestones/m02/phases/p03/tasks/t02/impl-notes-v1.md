@@ -1,0 +1,2 @@
+- **`hooks/useScanFeedback.ts`** (created) — Custom hook with sound preloading on mount/unload on unmount, `triggerFeedback(isbn)` firing haptic (`NotificationFeedbackType.Success`), sound (`replayAsync`), and toast (`bottom`, 2s, replace-not-stack). Four hardcoded toggle constants: `hapticEnabled`, `soundEnabled`, `toastEnabled`, `duplicateWarningEnabled`.
+- **`screens/ScannerScreen.tsx`** (modified) — Added imports for `useScanFeedback` and `Toast`. Replaced `console.log` in `handleIsbnScanned` with `triggerFeedback(isbn)`. Added `<Toast />` as last child in root `<View>`.
