@@ -1,0 +1,5 @@
+- **`screens/HistoryScreen.tsx`** — Created. Placeholder screen with centered "History" title and subtitle.
+- **`screens/SettingsScreen.tsx`** — Created. Placeholder screen with centered "Settings" title and subtitle.
+- **`screens/ScannerScreen.tsx`** — Created. Extracts camera permission flow + viewfinder/fallback rendering from `App.tsx` into a standalone screen component.
+- **`navigation/TabNavigator.tsx`** — Created. Bottom-tab navigator with three tabs: Scanner, History, Settings.
+- **`App.tsx`** — Modified. Replaced inline camera/permission rendering with `NavigationContainer` + `TabNavigator`. Removed direct imports of `useCameraPermissionFlow`, `CameraViewfinder`, `PermissionDeniedFallback`.
