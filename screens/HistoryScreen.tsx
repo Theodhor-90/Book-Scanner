@@ -67,6 +67,12 @@ export default function HistoryScreen() {
       <FlatList
         data={scans}
         keyExtractor={(item) => item.id}
+        contentContainerStyle={{ flexGrow: 1 }}
+        ListEmptyComponent={
+          <View style={styles.emptyContainer}>
+            <Text style={styles.emptyText}>No scans yet</Text>
+          </View>
+        }
         renderItem={({ item }) => (
           <SwipeableRow onDelete={() => handleDelete(item.id)}>
             <View style={styles.item}>
@@ -102,5 +108,14 @@ const styles = StyleSheet.create({
     color: '#ff3b30',
     fontSize: 16,
     marginRight: 16,
+  },
+  emptyContainer: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  emptyText: {
+    fontSize: 16,
+    color: '#999',
   },
 });
