@@ -1,10 +1,40 @@
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useCallback, useState } from 'react';
+import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { useFocusEffect } from '@react-navigation/native';
+import { getAllScans } from '../storage/scanRepository';
+import { ScanRecord } from '../types/scan';
+
+function formatTimestamp(isoString: string): string {
+  const date = new Date(isoString);
+  const datePart = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  const timePart = date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  return `${datePart} at ${timePart}`;
+}
 
 export default function HistoryScreen() {
+  const [scans, setScans] = useState<ScanRecord[]>([]);
+
+  useFocusEffect(
+    useCallback(() => {
+      (async () => {
+        const records = await getAllScans();
+        setScans(records);
+      })();
+    }, [])
+  );
+
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>History</Text>
-      <Text style={styles.subtitle}>Scan history will appear here</Text>
+      <FlatList
+        data={scans}
+        keyExtractor={(item) => item.id}
+        renderItem={({ item }) => (
+          <View style={styles.item}>
+            <Text style={styles.isbn}>{item.isbn}</Text>
+            <Text style={styles.timestamp}>{formatTimestamp(item.timestamp)}</Text>
+          </View>
+        )}
+      />
     </View>
   );
 }
@@ -12,16 +42,19 @@ export default function HistoryScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
   },
-  title: {
-    fontSize: 24,
+  item: {
+    padding: 16,
+    borderBottomWidth: 1,
+    borderBottomColor: '#eee',
+  },
+  isbn: {
+    fontSize: 16,
     fontWeight: 'bold',
   },
-  subtitle: {
-    fontSize: 16,
-    color: '#555',
-    marginTop: 8,
+  timestamp: {
+    fontSize: 14,
+    color: '#666',
+    marginTop: 4,
   },
 });
