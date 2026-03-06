@@ -1,0 +1,2 @@
+- **`App.tsx`** — Modified: added `SettingsProvider` import from `./contexts/SettingsContext`; wrapped `<NavigationContainer>` (and contents) with `<SettingsProvider>`
+- **`__tests__/App.test.tsx`** — New file: three tests — renders without crashing (proves provider wiring), `useSettings` returns default `true` values from within a mock screen component, existing navigation structure preserved (screen content reachable)
