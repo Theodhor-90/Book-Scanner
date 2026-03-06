@@ -1,0 +1,2 @@
+- **`contexts/SettingsContext.tsx`** (new) — `SettingsContext`, `SettingsProvider`, and `useSettings` hook; three boolean preferences (`hapticFeedback`, `scanSound`, `duplicateWarning`) defaulting to `true`; persisted to AsyncStorage under `@book-scanner/settings`; ref-based latest-values pattern for setters; guard throw in `useSettings` when outside provider
+- **`__tests__/contexts/SettingsContext.test.tsx`** (new) — 8 tests: default values, load from storage, partial keys fallback, malformed JSON fallback, persistence for each setter, throw outside provider; all passing
