@@ -7,6 +7,7 @@ import { useIsbnScanner } from '../hooks/useIsbnScanner';
 import { useScanFeedback } from '../hooks/useScanFeedback';
 import { getAllScans, addScan } from '../storage/scanRepository';
 import { useSettings } from '../contexts/SettingsContext';
+import { useTheme } from '../contexts/ThemeContext';
 import CameraViewfinder from '../components/CameraViewfinder';
 import PermissionDeniedFallback from '../components/PermissionDeniedFallback';
 import ScanCounterBadge from '../components/ScanCounterBadge';
@@ -16,6 +17,7 @@ export default function ScannerScreen() {
   const isFocused = useIsFocused();
   const { triggerFeedback } = useScanFeedback();
   const { duplicateWarning } = useSettings();
+  const theme = useTheme();
   const [scanCount, setScanCount] = useState(0);
   const duplicateScanIdRef = useRef(0);
   const [lastDuplicate, setLastDuplicate] = useState<{ isbn: string; scanId: number } | null>(null);
@@ -71,7 +73,7 @@ export default function ScannerScreen() {
   const { processBarcode } = useIsbnScanner(handleIsbnScanned);
 
   return (
-    <View style={{ flex: 1 }}>
+    <View style={{ flex: 1, backgroundColor: theme.background }}>
       {permissionStatus === 'granted' && (
         <>
           <CameraViewfinder isActive={isFocused} onBarcodeDetected={processBarcode} />

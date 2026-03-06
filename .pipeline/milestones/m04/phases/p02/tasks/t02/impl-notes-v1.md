@@ -1,0 +1,5 @@
+- **`components/ScanCounterBadge.tsx`** — Modified: imported `useTheme`, replaced `rgba(0, 0, 0, 0.6)` background with `theme.badgeBackground`, replaced `#FFFFFF` text color with `theme.background`
+- **`components/CameraViewfinder.tsx`** — Modified: imported `useTheme`, applied `theme.background` to no-device fallback container, `theme.text` to fallback text
+- **`components/PermissionDeniedFallback.tsx`** — Modified: imported `useTheme`, replaced `#555` with `theme.textSecondary`, `#007AFF` with `theme.accent`, `#fff` with `theme.text`, added `theme.background` to container
+- **`screens/ScannerScreen.tsx`** — Modified: imported `useTheme`, added `backgroundColor: theme.background` to root `View`
+- **`__tests__/screens/ScannerScreen.theme.test.tsx`** — Created: 6 tests verifying theme token consumption in light/dark modes for PermissionDeniedFallback, ScanCounterBadge, ScannerScreen root, plus static analysis for no hardcoded colors

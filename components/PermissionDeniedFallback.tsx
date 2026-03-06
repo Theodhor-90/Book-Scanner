@@ -1,14 +1,17 @@
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useTheme } from '../contexts/ThemeContext';
 
 export default function PermissionDeniedFallback() {
+  const theme = useTheme();
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.message}>
+    <View style={[styles.container, { backgroundColor: theme.background }]}>
+      <Text style={[styles.message, { color: theme.textSecondary }]}>
         Camera access is required to scan ISBN barcodes. Please enable it in
         your device settings.
       </Text>
-      <Pressable style={styles.button} onPress={() => Linking.openSettings()}>
-        <Text style={styles.buttonText}>Open Settings</Text>
+      <Pressable style={[styles.button, { backgroundColor: theme.accent }]} onPress={() => Linking.openSettings()}>
+        <Text style={[styles.buttonText, { color: theme.text }]}>Open Settings</Text>
       </Pressable>
     </View>
   );
@@ -24,17 +27,14 @@ const styles = StyleSheet.create({
   message: {
     textAlign: 'center',
     fontSize: 16,
-    color: '#555',
   },
   button: {
     marginTop: 20,
-    backgroundColor: '#007AFF',
     paddingVertical: 12,
     paddingHorizontal: 24,
     borderRadius: 8,
   },
   buttonText: {
-    color: '#fff',
     fontSize: 16,
   },
 });
