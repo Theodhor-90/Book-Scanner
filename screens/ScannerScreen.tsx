@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 import { useIsFocused, useFocusEffect } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
@@ -16,7 +16,8 @@ export default function ScannerScreen() {
   const isFocused = useIsFocused();
   const { triggerFeedback } = useScanFeedback();
   const [scanCount, setScanCount] = useState(0);
-  const [lastDuplicateIsbn, setLastDuplicateIsbn] = useState<string | null>(null);
+  const duplicateScanIdRef = useRef(0);
+  const [lastDuplicate, setLastDuplicate] = useState<{ isbn: string; scanId: number } | null>(null);
   const historyIsbnSetRef = useRef<Set<string>>(new Set());
 
   useFocusEffect(
@@ -38,12 +39,25 @@ export default function ScannerScreen() {
     }, [])
   );
 
+  useEffect(() => {
+    if (lastDuplicate) {
+      Toast.show({
+        type: 'error',
+        text1: 'Already Scanned',
+        text2: lastDuplicate.isbn,
+        position: 'bottom',
+        visibilityTime: 2000,
+      });
+    }
+  }, [lastDuplicate]);
+
   const handleIsbnScanned = useCallback((isbn: string) => {
     if (isDuplicateWarningEnabled() && historyIsbnSetRef.current.has(isbn)) {
-      setLastDuplicateIsbn(isbn);
+      duplicateScanIdRef.current += 1;
+      setLastDuplicate({ isbn, scanId: duplicateScanIdRef.current });
       return;
     }
-    setLastDuplicateIsbn(null);
+    setLastDuplicate(null);
     triggerFeedback(isbn);
     setScanCount(prev => prev + 1);
     addScan(isbn).then((success) => {

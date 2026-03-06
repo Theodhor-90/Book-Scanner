@@ -1,0 +1,5 @@
+- **`screens/ScannerScreen.tsx`** (modified) — Added `useEffect` to React imports; replaced `lastDuplicateIsbn` string state with `lastDuplicate` object state (`{ isbn, scanId }`) and `duplicateScanIdRef`; updated both state setter calls in `handleIsbnScanned`; added `useEffect` that calls `Toast.show({ type: 'error', text1: 'Already Scanned', text2: isbn })` when `lastDuplicate` changes to non-null
+- **`__tests__/screens/ScannerScreen.duplicateIndicator.test.tsx`** (created) — 5 tests: duplicate toast shown on detection, not shown for non-duplicates, not shown when setting disabled, fires on consecutive same-ISBN scans, auto-dismisses without blocking scanning
+- **`__tests__/screens/ScannerScreen.duplicate.test.tsx`** (modified) — Updated `react-native-toast-message` mock to include `show` method (fixes crash from new `Toast.show` call)
+- **`__tests__/screens/ScannerScreen.persist.test.tsx`** (modified) — Same mock fix
+- **`__tests__/screens/ScannerScreen.hydration.test.tsx`** (modified) — Same mock fix

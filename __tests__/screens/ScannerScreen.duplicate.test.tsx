@@ -62,7 +62,9 @@ jest.mock('../../components/ScanCounterBadge', () => {
 
 jest.mock('react-native-toast-message', () => {
   const React = require('react');
-  return () => React.createElement('div');
+  const component = () => React.createElement('div');
+  component.show = jest.fn();
+  return component;
 });
 
 import React from 'react';
