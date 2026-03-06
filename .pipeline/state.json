@@ -225,13 +225,13 @@
       "currentPhase": "p01",
       "phases": {
         "p01": {
-          "status": "in_progress",
+          "status": "completed",
           "planning": {
             "iteration": 3,
             "totalAttempts": 3,
             "tiebreakerUsed": false
           },
-          "currentTask": "t02",
+          "currentTask": null,
           "tasks": {
             "t01": {
               "status": "completed",
