@@ -1,0 +1,4 @@
+- **`components/ScanCounterBadge.tsx`** — Created. Presentational component rendering absolutely-positioned circular badge (top-right, dark semi-transparent background, white bold text) displaying a `count` prop.
+- **`screens/ScannerScreen.tsx`** — Modified. Added `useState` import, `scanCount` state, `setScanCount(prev => prev + 1)` in `handleIsbnScanned`, imported and rendered `<ScanCounterBadge count={scanCount} />` inside the `permissionStatus === 'granted'` block after `CameraViewfinder`.
+- **`__tests__/ScanCounterBadge.test.tsx`** — Created. 3 tests: renders count of 0, renders provided count, updates on prop change. Mocks `react-native` primitives for jsdom environment.
+- **`jest.config.js`** — Modified. Added explicit `transform` entry with `jsx: 'react-jsx'` override so ts-jest handles `.tsx` files (existing `.ts`-only tests unaffected).
