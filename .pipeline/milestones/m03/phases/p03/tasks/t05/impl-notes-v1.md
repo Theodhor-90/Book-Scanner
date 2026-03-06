@@ -1,0 +1,2 @@
+- **`__tests__/screens/ScannerScreen.integration.test.tsx`** (created) — 8 integration tests covering: persistence + scan count increment, in-memory set hydration + duplicate detection, re-hydration with empty storage treats ISBN as new, duplicate indicator with setting ON, re-scan allowed with setting OFF, feedback pipeline intact for new ISBN, error resilience when addScan fails, ISBN not added to in-memory set on addScan failure
+- No source files required modification — all 69 tests pass, lint clean
