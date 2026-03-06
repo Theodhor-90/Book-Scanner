@@ -1,0 +1,10 @@
+- **`screens/HistoryScreen.tsx`** — Modified: added `ITEM_HEIGHT = 80` constant, `getItemLayout` callback with `useCallback`, and FlatList props `getItemLayout`, `maxToRenderPerBatch={15}`, `windowSize={10}`, `removeClippedSubviews={true}`
+- **`screens/ScannerScreen.tsx`** — Modified: added `AppState` import, `appStateRef`/`isAppInForeground` state, `useEffect` subscribing to `AppState` changes, updated `CameraViewfinder` `isActive` to `isFocused && isAppInForeground`
+- **`__tests__/edgeCases/flatListWindowing.test.ts`** — Created: 5 source-reading tests verifying `ITEM_HEIGHT` constant and FlatList windowing props
+- **`__tests__/edgeCases/cameraBackgrounding.test.tsx`** — Created: 5 render-based tests verifying camera deactivation on background/inactive and reactivation on foreground
+- **`__tests__/screens/ScannerScreen.hydration.test.tsx`** — Modified: added `AppState` mock to `react-native` mock
+- **`__tests__/screens/ScannerScreen.persist.test.tsx`** — Modified: added `AppState` mock to `react-native` mock
+- **`__tests__/screens/ScannerScreen.duplicate.test.tsx`** — Modified: added `AppState` mock to `react-native` mock
+- **`__tests__/screens/ScannerScreen.duplicateIndicator.test.tsx`** — Modified: added `AppState` mock to `react-native` mock
+- **`__tests__/screens/ScannerScreen.integration.test.tsx`** — Modified: added `AppState` mock to `react-native` mock
+- **`__tests__/screens/ScannerScreen.theme.test.tsx`** — Modified: added `AppState` mock to `react-native` mock

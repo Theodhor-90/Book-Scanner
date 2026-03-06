@@ -6,6 +6,8 @@ import { ScanRecord } from '../types/scan';
 import SwipeableRow from '../components/SwipeableRow';
 import { useTheme } from '../contexts/ThemeContext';
 
+const ITEM_HEIGHT = 80;
+
 function formatTimestamp(isoString: string): string {
   const date = new Date(isoString);
   const datePart = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
@@ -17,6 +19,15 @@ export default function HistoryScreen() {
   const theme = useTheme();
   const [scans, setScans] = useState<ScanRecord[]>([]);
   const navigation = useNavigation();
+
+  const getItemLayout = useCallback(
+    (_data: ArrayLike<ScanRecord> | null | undefined, index: number) => ({
+      length: ITEM_HEIGHT,
+      offset: ITEM_HEIGHT * index,
+      index,
+    }),
+    []
+  );
 
   const handleClearAll = () => {
     Alert.alert(
@@ -70,6 +81,10 @@ export default function HistoryScreen() {
         data={scans}
         keyExtractor={(item) => item.id}
         contentContainerStyle={{ flexGrow: 1 }}
+        getItemLayout={getItemLayout}
+        maxToRenderPerBatch={15}
+        windowSize={10}
+        removeClippedSubviews={true}
         ListEmptyComponent={
           <View style={styles.emptyContainer}>
             <Text style={[styles.emptyText, { color: theme.textSecondary }]}>No scans yet</Text>

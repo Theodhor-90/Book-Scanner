@@ -5,6 +5,10 @@
 jest.mock('react-native', () => ({
   View: 'div',
   StyleSheet: { create: (s: any) => s },
+  AppState: {
+    currentState: 'active',
+    addEventListener: jest.fn(() => ({ remove: jest.fn() })),
+  },
 }));
 
 jest.mock('../../storage/scanRepository', () => ({

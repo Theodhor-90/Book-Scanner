@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { View } from 'react-native';
+import { AppState, View } from 'react-native';
 import { useIsFocused, useFocusEffect } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 import { useCameraPermissionFlow } from '../hooks/useCameraPermissionFlow';
@@ -20,6 +20,8 @@ export default function ScannerScreen() {
   const theme = useTheme();
   const [scanCount, setScanCount] = useState(0);
   const duplicateScanIdRef = useRef(0);
+  const appStateRef = useRef(AppState.currentState);
+  const [isAppInForeground, setIsAppInForeground] = useState(true);
   const [lastDuplicate, setLastDuplicate] = useState<{ isbn: string; scanId: number } | null>(null);
   const historyIsbnSetRef = useRef<Set<string>>(new Set());
 
@@ -41,6 +43,18 @@ export default function ScannerScreen() {
       return () => { cancelled = true; };
     }, [])
   );
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (nextAppState) => {
+      if (appStateRef.current.match(/inactive|background/) && nextAppState === 'active') {
+        setIsAppInForeground(true);
+      } else if (nextAppState.match(/inactive|background/)) {
+        setIsAppInForeground(false);
+      }
+      appStateRef.current = nextAppState;
+    });
+    return () => subscription.remove();
+  }, []);
 
   useEffect(() => {
     if (lastDuplicate) {
@@ -76,7 +90,7 @@ export default function ScannerScreen() {
     <View style={{ flex: 1, backgroundColor: theme.background }}>
       {permissionStatus === 'granted' && (
         <>
-          <CameraViewfinder isActive={isFocused} onBarcodeDetected={processBarcode} />
+          <CameraViewfinder isActive={isFocused && isAppInForeground} onBarcodeDetected={processBarcode} />
           <ScanCounterBadge count={scanCount} />
         </>
       )}
