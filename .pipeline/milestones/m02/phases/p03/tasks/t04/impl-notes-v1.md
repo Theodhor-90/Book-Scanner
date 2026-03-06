@@ -1,0 +1,3 @@
+- **`__tests__/scanFeedback.test.ts`** — **Created.** 9 tests in 2 describe blocks:
+  - `useScanFeedback` (6 tests): haptic calls `notificationAsync` with `Success` type, sound calls `replayAsync`, toast calls `show` with correct params (type/text1/text2/position/visibilityTime), all three channels fire on each call, sound preloads on mount via `createAsync`, sound unloads on unmount via `unloadAsync`
+  - `session counter behavior` (3 tests): callback increments on unique ISBNs, no increment on duplicate within cooldown, increment after cooldown expires via `Date.now` spy
