@@ -14,5 +14,10 @@
     "implementation": {
       "agents": { "creator": "opus", "challenger": "opus", "tiebreaker": "opus" }
     }
+  },
+  "git": {
+    "enabled": true,
+    "autoCommit": true,
+    "autoPR": false
   }
 }
