@@ -538,13 +538,13 @@
           }
         },
         "p03": {
-          "status": "in_progress",
+          "status": "completed",
           "planning": {
             "iteration": 1,
             "totalAttempts": 1,
             "tiebreakerUsed": false
           },
-          "currentTask": "t05",
+          "currentTask": null,
           "tasks": {
             "t01": {
               "status": "completed",
