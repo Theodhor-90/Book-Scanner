@@ -1,0 +1,7 @@
+- `assets/icon.png` — Replaced with 1024x1024 PNG, #007AFF background, white "B" centered
+- `assets/splash-icon.png` — Replaced with 1024x1024 PNG, #007AFF background, white "B" centered
+- `assets/android-icon-foreground.png` — Replaced with 512x512 PNG, transparent background, white "B" in safe zone
+- `assets/android-icon-background.png` — Replaced with 512x512 PNG, solid #007AFF fill
+- `assets/android-icon-monochrome.png` — Replaced with 432x432 PNG, transparent background, white "B"
+- `app.json` — Changed `userInterfaceStyle` to `"automatic"`, splash `backgroundColor` to `"#007AFF"`, adaptive icon `backgroundColor` to `"#007AFF"`
+- `__tests__/assets/appIcon.test.ts` — New, 6 tests verifying app.json config values and asset file existence
