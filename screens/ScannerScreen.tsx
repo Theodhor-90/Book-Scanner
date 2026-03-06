@@ -5,7 +5,7 @@ import Toast from 'react-native-toast-message';
 import { useCameraPermissionFlow } from '../hooks/useCameraPermissionFlow';
 import { useIsbnScanner } from '../hooks/useIsbnScanner';
 import { useScanFeedback } from '../hooks/useScanFeedback';
-import { getAllScans } from '../storage/scanRepository';
+import { getAllScans, addScan } from '../storage/scanRepository';
 import CameraViewfinder from '../components/CameraViewfinder';
 import PermissionDeniedFallback from '../components/PermissionDeniedFallback';
 import ScanCounterBadge from '../components/ScanCounterBadge';
@@ -39,6 +39,11 @@ export default function ScannerScreen() {
   const handleIsbnScanned = useCallback((isbn: string) => {
     triggerFeedback(isbn);
     setScanCount(prev => prev + 1);
+    addScan(isbn).then((success) => {
+      if (success) {
+        historyIsbnSetRef.current.add(isbn);
+      }
+    });
   }, [triggerFeedback]);
 
   const { processBarcode } = useIsbnScanner(handleIsbnScanned);

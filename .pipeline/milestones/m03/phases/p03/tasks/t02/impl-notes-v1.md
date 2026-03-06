@@ -1,0 +1,2 @@
+- **`screens/ScannerScreen.tsx`** (modified) — Added `addScan` import from `storage/scanRepository`; updated `handleIsbnScanned` to call `addScan(isbn)` in fire-and-forget pattern, adding ISBN to `historyIsbnSetRef.current` on success
+- **`__tests__/screens/ScannerScreen.persist.test.tsx`** (created) — 5 tests: verifies `addScan` called with scanned ISBN, in-memory set updated on success, not updated on failure, `triggerFeedback` fires regardless of persist outcome, feedback not blocked by slow persistence
