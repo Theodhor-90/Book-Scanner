@@ -1,0 +1,5 @@
+- **`package.json`** — `react-native-vision-camera` added to `dependencies` via `npm install`
+- **`app.json`** — added `plugins` array with `["react-native-vision-camera", { "cameraPermissionText": "Book Scanner needs camera access to scan ISBN barcodes from books" }]`
+- **`ios/bookscanner/Info.plist`** (generated) — confirmed exactly 1 `NSCameraUsageDescription` entry
+- **`android/app/src/main/AndroidManifest.xml`** (generated) — confirmed exactly 1 `android.permission.CAMERA` entry
+- **`npx expo prebuild --clean`** — completed successfully with no errors
