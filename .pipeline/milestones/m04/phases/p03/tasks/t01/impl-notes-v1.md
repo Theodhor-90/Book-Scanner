@@ -1,0 +1,5 @@
+- **`navigation/TabNavigator.tsx`** (modified) — Added `Ionicons` import from `@expo/vector-icons`; added `options` with `tabBarIcon` to all three `Tab.Screen` components (Scanner: `scan`/`scan-outline`, History: `time`/`time-outline`, Settings: `settings`/`settings-outline`; size 24, color from theme)
+- **`__tests__/navigation/TabNavigator.icons.test.tsx`** (new) — 6 tests verifying correct Ionicons name for focused/unfocused states across all three tabs
+- **`__mocks__/@expo/vector-icons.js`** (new) — Manual Jest mock for `@expo/vector-icons` (not installed in node_modules, bundled by Expo SDK at runtime)
+- **`types/expo-vector-icons.d.ts`** (new) — TypeScript type declaration for `@expo/vector-icons` module
+- **`jest.config.js`** (modified) — Added `moduleNameMapper` entry to resolve `@expo/vector-icons` to the manual mock
