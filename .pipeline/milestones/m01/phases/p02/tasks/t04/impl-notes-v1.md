@@ -1,0 +1,2 @@
+- **`components/CameraViewfinder.tsx`** — Created. Full-screen camera viewfinder using `useCameraDevice('back')` and `<Camera>` with `StyleSheet.absoluteFill`. Renders "No camera device available." fallback when device is undefined.
+- **`App.tsx`** — Modified. Replaced placeholder content with conditional rendering: `CameraViewfinder` when granted, `PermissionDeniedFallback` when denied/restricted, empty `<View>` when not-determined. Wired up `useCameraPermissionFlow` hook. Kept `<StatusBar style="auto" />`.

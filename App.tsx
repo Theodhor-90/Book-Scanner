@@ -1,20 +1,20 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { View } from 'react-native';
+import { useCameraPermissionFlow } from './hooks/useCameraPermissionFlow';
+import CameraViewfinder from './components/CameraViewfinder';
+import PermissionDeniedFallback from './components/PermissionDeniedFallback';
 
 export default function App() {
+  const { permissionStatus } = useCameraPermissionFlow();
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
+    <View style={{ flex: 1 }}>
       <StatusBar style="auto" />
+      {permissionStatus === 'granted' && <CameraViewfinder />}
+      {(permissionStatus === 'denied' || permissionStatus === 'restricted') && (
+        <PermissionDeniedFallback />
+      )}
+      {permissionStatus === 'not-determined' && <View />}
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
