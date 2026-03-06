@@ -1,0 +1,9 @@
+- **`screens/HistoryScreen.tsx`** (Modified)
+  - Added `useLayoutEffect` import from `react`
+  - Added `Alert`, `Pressable` imports from `react-native`
+  - Added `useNavigation` import from `@react-navigation/native`
+  - Added `clearAllScans` to the import from `../storage/scanRepository`
+  - Added `useNavigation()` call to get navigation object
+  - Added `handleClearAll` function that shows `Alert.alert` confirmation dialog with Cancel and destructive "Clear All" buttons; on confirm calls `clearAllScans()` then `setScans([])`
+  - Added `useLayoutEffect` that conditionally sets `headerRight` to the "Clear All" `Pressable` button when `scans.length > 0`, or `undefined` when empty
+  - Added `clearAllText` style (color: `#ff3b30`, fontSize: 16, marginRight: 16)

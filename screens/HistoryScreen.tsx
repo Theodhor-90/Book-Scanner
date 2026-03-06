@@ -1,7 +1,7 @@
-import React, { useCallback, useState } from 'react';
-import { FlatList, StyleSheet, Text, View } from 'react-native';
-import { useFocusEffect } from '@react-navigation/native';
-import { getAllScans, deleteScan } from '../storage/scanRepository';
+import React, { useCallback, useLayoutEffect, useState } from 'react';
+import { Alert, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useFocusEffect, useNavigation } from '@react-navigation/native';
+import { getAllScans, deleteScan, clearAllScans } from '../storage/scanRepository';
 import { ScanRecord } from '../types/scan';
 import SwipeableRow from '../components/SwipeableRow';
 
@@ -14,6 +14,37 @@ function formatTimestamp(isoString: string): string {
 
 export default function HistoryScreen() {
   const [scans, setScans] = useState<ScanRecord[]>([]);
+  const navigation = useNavigation();
+
+  const handleClearAll = () => {
+    Alert.alert(
+      'Clear All Scans?',
+      'This will permanently delete all scan records.',
+      [
+        { text: 'Cancel', style: 'cancel' },
+        {
+          text: 'Clear All',
+          style: 'destructive',
+          onPress: async () => {
+            await clearAllScans();
+            setScans([]);
+          },
+        },
+      ]
+    );
+  };
+
+  useLayoutEffect(() => {
+    navigation.setOptions({
+      headerRight: scans.length > 0
+        ? () => (
+            <Pressable onPress={handleClearAll}>
+              <Text style={styles.clearAllText}>Clear All</Text>
+            </Pressable>
+          )
+        : undefined,
+    });
+  }, [navigation, scans.length]);
 
   useFocusEffect(
     useCallback(() => {
@@ -66,5 +97,10 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: '#666',
     marginTop: 4,
+  },
+  clearAllText: {
+    color: '#ff3b30',
+    fontSize: 16,
+    marginRight: 16,
   },
 });
