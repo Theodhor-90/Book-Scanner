@@ -6,6 +6,7 @@ import { useCameraPermissionFlow } from '../hooks/useCameraPermissionFlow';
 import { useIsbnScanner } from '../hooks/useIsbnScanner';
 import { useScanFeedback } from '../hooks/useScanFeedback';
 import { getAllScans, addScan } from '../storage/scanRepository';
+import { isDuplicateWarningEnabled } from '../utils/duplicateWarning';
 import CameraViewfinder from '../components/CameraViewfinder';
 import PermissionDeniedFallback from '../components/PermissionDeniedFallback';
 import ScanCounterBadge from '../components/ScanCounterBadge';
@@ -15,6 +16,7 @@ export default function ScannerScreen() {
   const isFocused = useIsFocused();
   const { triggerFeedback } = useScanFeedback();
   const [scanCount, setScanCount] = useState(0);
+  const [lastDuplicateIsbn, setLastDuplicateIsbn] = useState<string | null>(null);
   const historyIsbnSetRef = useRef<Set<string>>(new Set());
 
   useFocusEffect(
@@ -37,6 +39,11 @@ export default function ScannerScreen() {
   );
 
   const handleIsbnScanned = useCallback((isbn: string) => {
+    if (isDuplicateWarningEnabled() && historyIsbnSetRef.current.has(isbn)) {
+      setLastDuplicateIsbn(isbn);
+      return;
+    }
+    setLastDuplicateIsbn(null);
     triggerFeedback(isbn);
     setScanCount(prev => prev + 1);
     addScan(isbn).then((success) => {

@@ -1,0 +1,3 @@
+- **`utils/duplicateWarning.ts`** (created) — Exports `isDuplicateWarningEnabled()` stub returning `true`; separate module for jest mockability
+- **`screens/ScannerScreen.tsx`** (modified) — Added import of `isDuplicateWarningEnabled`; added `lastDuplicateIsbn` state; updated `handleIsbnScanned` to check `isDuplicateWarningEnabled() && historyIsbnSetRef.current.has(isbn)` — duplicates skip feedback/persistence/count increment and set `lastDuplicateIsbn`; non-duplicates clear the flag and proceed normally
+- **`__tests__/screens/ScannerScreen.duplicate.test.tsx`** (created) — 5 test cases: duplicate detected skips addScan/feedback; new ISBN passes through; disabled setting bypasses check; duplicate→new transition works; scanCount not incremented on duplicate
