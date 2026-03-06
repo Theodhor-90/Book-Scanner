@@ -1,0 +1,2 @@
+- **`components/SwipeableRow.tsx`** — Created. Reusable component using `Animated` + `PanResponder`. Wraps children, reveals 80px red delete action on left swipe, snaps back on incomplete swipe, calls `onDelete` on tap. `useNativeDriver: false` for clamped JS-driven translation.
+- **`screens/HistoryScreen.tsx`** — Modified. Added imports for `SwipeableRow` and `deleteScan`. Added `handleDelete(id)` that calls `deleteScan` and filters local state on success. Wrapped FlatList `renderItem` content with `<SwipeableRow onDelete={() => handleDelete(item.id)}>`.

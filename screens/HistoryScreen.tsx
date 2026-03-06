@@ -1,8 +1,9 @@
 import React, { useCallback, useState } from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
-import { getAllScans } from '../storage/scanRepository';
+import { getAllScans, deleteScan } from '../storage/scanRepository';
 import { ScanRecord } from '../types/scan';
+import SwipeableRow from '../components/SwipeableRow';
 
 function formatTimestamp(isoString: string): string {
   const date = new Date(isoString);
@@ -23,16 +24,25 @@ export default function HistoryScreen() {
     }, [])
   );
 
+  const handleDelete = async (id: string) => {
+    const success = await deleteScan(id);
+    if (success) {
+      setScans((prev) => prev.filter((scan) => scan.id !== id));
+    }
+  };
+
   return (
     <View style={styles.container}>
       <FlatList
         data={scans}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
-          <View style={styles.item}>
-            <Text style={styles.isbn}>{item.isbn}</Text>
-            <Text style={styles.timestamp}>{formatTimestamp(item.timestamp)}</Text>
-          </View>
+          <SwipeableRow onDelete={() => handleDelete(item.id)}>
+            <View style={styles.item}>
+              <Text style={styles.isbn}>{item.isbn}</Text>
+              <Text style={styles.timestamp}>{formatTimestamp(item.timestamp)}</Text>
+            </View>
+          </SwipeableRow>
         )}
       />
     </View>
