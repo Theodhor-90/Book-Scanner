@@ -1,0 +1,2 @@
+- **`app.json`** (modified) — Added `"enableCodeScanner": true` to the `react-native-vision-camera` plugin config entry to bundle the MLKit barcode model
+- **`components/CameraViewfinder.tsx`** (modified) — Imported `useCodeScanner` from `react-native-vision-camera`; added optional `onBarcodeDetected` callback prop to `CameraViewfinderProps`; called `useCodeScanner` with `codeTypes: ['ean-13', 'upc-a']` and `onCodeScanned` handler that extracts `codes[0].value` with null guard; passed `codeScanner` to `<Camera>` element

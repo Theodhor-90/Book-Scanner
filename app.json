@@ -34,7 +34,8 @@
     },
     "plugins": [
       ["react-native-vision-camera", {
-        "cameraPermissionText": "Book Scanner needs camera access to scan ISBN barcodes from books"
+        "cameraPermissionText": "Book Scanner needs camera access to scan ISBN barcodes from books",
+        "enableCodeScanner": true
       }]
     ]
   }
