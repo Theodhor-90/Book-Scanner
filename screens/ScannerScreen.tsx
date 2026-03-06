@@ -1,10 +1,11 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { View } from 'react-native';
-import { useIsFocused } from '@react-navigation/native';
+import { useIsFocused, useFocusEffect } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
 import { useCameraPermissionFlow } from '../hooks/useCameraPermissionFlow';
 import { useIsbnScanner } from '../hooks/useIsbnScanner';
 import { useScanFeedback } from '../hooks/useScanFeedback';
+import { getAllScans } from '../storage/scanRepository';
 import CameraViewfinder from '../components/CameraViewfinder';
 import PermissionDeniedFallback from '../components/PermissionDeniedFallback';
 import ScanCounterBadge from '../components/ScanCounterBadge';
@@ -14,6 +15,26 @@ export default function ScannerScreen() {
   const isFocused = useIsFocused();
   const { triggerFeedback } = useScanFeedback();
   const [scanCount, setScanCount] = useState(0);
+  const historyIsbnSetRef = useRef<Set<string>>(new Set());
+
+  useFocusEffect(
+    useCallback(() => {
+      let cancelled = false;
+      (async () => {
+        try {
+          const records = await getAllScans();
+          if (!cancelled) {
+            historyIsbnSetRef.current = new Set(records.map(r => r.isbn));
+          }
+        } catch {
+          if (!cancelled) {
+            historyIsbnSetRef.current = new Set();
+          }
+        }
+      })();
+      return () => { cancelled = true; };
+    }, [])
+  );
 
   const handleIsbnScanned = useCallback((isbn: string) => {
     triggerFeedback(isbn);

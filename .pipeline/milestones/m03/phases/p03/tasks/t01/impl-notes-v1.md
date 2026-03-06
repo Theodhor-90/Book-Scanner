@@ -1,0 +1,2 @@
+- **`screens/ScannerScreen.tsx`** (modified) — Added `useRef` import, `useFocusEffect` import, `getAllScans` import; added `historyIsbnSetRef` ref holding `Set<string>`; added `useFocusEffect` hydration effect that calls `getAllScans()` on focus and populates the set, with cancellation flag and error handling
+- **`__tests__/screens/ScannerScreen.hydration.test.tsx`** (created) — 4 tests: verifies `getAllScans` is called on mount, component renders with populated storage, component renders with empty storage, component does not crash when `getAllScans` rejects
