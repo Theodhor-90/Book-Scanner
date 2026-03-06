@@ -1,0 +1,5 @@
+- **`package.json`** — Added 4 dependencies: `@react-navigation/native`, `@react-navigation/bottom-tabs`, `react-native-screens`, `react-native-safe-area-context`
+- **`package-lock.json`** — Updated automatically by npm install (22 packages added)
+- **`ios/`**, **`android/`** — Regenerated via `npx expo prebuild --clean`; no conflicts with existing config plugins
+- **No source files modified** — `App.tsx`, `index.ts`, `components/`, `hooks/` unchanged
+- **All verifications passed**: 4 deps present, `react-native-gesture-handler` absent, prebuild clean, `tsc --noEmit` clean
