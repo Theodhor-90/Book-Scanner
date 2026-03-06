@@ -1,0 +1,2 @@
+- **`components/CameraViewfinder.tsx`** — Modified: added `CameraViewfinderProps` interface with `isActive: boolean` prop; destructured `isActive` in function signature; replaced hardcoded `isActive={true}` with `isActive={isActive}` on `<Camera>`
+- **`screens/ScannerScreen.tsx`** — Modified: imported `useIsFocused` from `@react-navigation/native`; called `const isFocused = useIsFocused()` inside component; passed `isActive={isFocused}` to `<CameraViewfinder>`
