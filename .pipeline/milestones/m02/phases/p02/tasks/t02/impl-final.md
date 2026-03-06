@@ -1,0 +1,3 @@
+- **`hooks/useIsbnScanner.ts`** — Created. Exports `useIsbnScanner` hook that validates barcodes via `isValidIsbn13`/`isValidIsbn10`, normalizes ISBN-10 to ISBN-13, deduplicates with `SCAN_COOLDOWN_MS` cooldown using a `useRef<Map>`, and fires `onIsbnScanned` callback for valid non-duplicate ISBN-13 values.
+- **`__tests__/useIsbnScanner.test.ts`** — Created. 5 tests using `renderHook`/`act` from `@testing-library/react` with `@jest-environment jsdom` docblock: valid ISBN-13 forwarding, ISBN-10 normalization, non-ISBN discard, duplicate blocking within cooldown, duplicate allowance after cooldown.
+- **`package.json`** — Modified. Added dev dependencies: `@testing-library/react`, `@testing-library/dom`, `react-dom@19.2.0`, `jest-environment-jsdom`.
