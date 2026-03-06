@@ -10,6 +10,7 @@ jest.mock('@react-native-async-storage/async-storage', () => ({
 jest.mock('react-native', () => ({
   View: 'div',
   StyleSheet: { create: (s: any) => s },
+  useColorScheme: () => 'light',
 }));
 
 jest.mock('@react-navigation/native', () => ({

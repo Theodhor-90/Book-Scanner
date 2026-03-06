@@ -1,0 +1,4 @@
+- **`contexts/ThemeContext.tsx`** — Created. Exports `Theme` interface (8 color tokens), `lightTheme` and `darkTheme` constants, `ThemeContext` with `lightTheme` default, `ThemeProvider` (reads `useColorScheme()`, defaults to light on `null`), `useTheme` hook.
+- **`App.tsx`** — Modified. Added `ThemeProvider` import, wrapped component tree with `<ThemeProvider>` inside `<SettingsProvider>` and outside `<NavigationContainer>`.
+- **`__tests__/contexts/ThemeContext.test.tsx`** — Created. 6 tests: both theme objects have all 8 string properties, `useTheme` returns correct theme for `'light'`/`'dark'`/`null` color schemes, works outside provider.
+- **`__tests__/App.test.tsx`** — Modified. Added `useColorScheme: () => 'light'` to existing `react-native` mock so `ThemeProvider` works in App-level tests.
