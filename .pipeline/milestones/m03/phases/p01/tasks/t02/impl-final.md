@@ -1,0 +1,1 @@
+- **`types/scan.ts`** — Created. Exports `ScanRecord` interface with three `string` fields: `id`, `isbn`, `timestamp`.
