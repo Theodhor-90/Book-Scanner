@@ -4,6 +4,7 @@ import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import { getAllScans, deleteScan, clearAllScans } from '../storage/scanRepository';
 import { ScanRecord } from '../types/scan';
 import SwipeableRow from '../components/SwipeableRow';
+import { useTheme } from '../contexts/ThemeContext';
 
 function formatTimestamp(isoString: string): string {
   const date = new Date(isoString);
@@ -13,6 +14,7 @@ function formatTimestamp(isoString: string): string {
 }
 
 export default function HistoryScreen() {
+  const theme = useTheme();
   const [scans, setScans] = useState<ScanRecord[]>([]);
   const navigation = useNavigation();
 
@@ -39,12 +41,12 @@ export default function HistoryScreen() {
       headerRight: scans.length > 0
         ? () => (
             <Pressable onPress={handleClearAll}>
-              <Text style={styles.clearAllText}>Clear All</Text>
+              <Text style={[styles.clearAllText, { color: theme.destructive }]}>Clear All</Text>
             </Pressable>
           )
         : undefined,
     });
-  }, [navigation, scans.length]);
+  }, [navigation, scans.length, theme]);
 
   useFocusEffect(
     useCallback(() => {
@@ -63,21 +65,21 @@ export default function HistoryScreen() {
   };
 
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { backgroundColor: theme.background }]}>
       <FlatList
         data={scans}
         keyExtractor={(item) => item.id}
         contentContainerStyle={{ flexGrow: 1 }}
         ListEmptyComponent={
           <View style={styles.emptyContainer}>
-            <Text style={styles.emptyText}>No scans yet</Text>
+            <Text style={[styles.emptyText, { color: theme.textSecondary }]}>No scans yet</Text>
           </View>
         }
         renderItem={({ item }) => (
           <SwipeableRow onDelete={() => handleDelete(item.id)}>
-            <View style={styles.item}>
-              <Text style={styles.isbn}>{item.isbn}</Text>
-              <Text style={styles.timestamp}>{formatTimestamp(item.timestamp)}</Text>
+            <View style={[styles.item, { backgroundColor: theme.surface, borderBottomColor: theme.border }]}>
+              <Text style={[styles.isbn, { color: theme.text }]}>{item.isbn}</Text>
+              <Text style={[styles.timestamp, { color: theme.textSecondary }]}>{formatTimestamp(item.timestamp)}</Text>
             </View>
           </SwipeableRow>
         )}
@@ -93,7 +95,6 @@ const styles = StyleSheet.create({
   item: {
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
   },
   isbn: {
     fontSize: 16,
@@ -101,11 +102,9 @@ const styles = StyleSheet.create({
   },
   timestamp: {
     fontSize: 14,
-    color: '#666',
     marginTop: 4,
   },
   clearAllText: {
-    color: '#ff3b30',
     fontSize: 16,
     marginRight: 16,
   },
@@ -116,6 +115,5 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     fontSize: 16,
-    color: '#999',
   },
 });

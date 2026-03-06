@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 import { Animated, PanResponder, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useTheme } from '../contexts/ThemeContext';
 
 interface SwipeableRowProps {
   onDelete: () => void;
@@ -10,6 +11,7 @@ const SWIPE_THRESHOLD = -80;
 const ACTION_WIDTH = 80;
 
 export default function SwipeableRow({ onDelete, children }: SwipeableRowProps) {
+  const theme = useTheme();
   const translateX = useRef(new Animated.Value(0)).current;
 
   const panResponder = useRef(
@@ -39,8 +41,8 @@ export default function SwipeableRow({ onDelete, children }: SwipeableRowProps) 
 
   return (
     <View style={styles.wrapper}>
-      <Pressable style={styles.deleteAction} onPress={onDelete}>
-        <Text style={styles.deleteText}>Delete</Text>
+      <Pressable style={[styles.deleteAction, { backgroundColor: theme.destructive }]} onPress={onDelete}>
+        <Text style={[styles.deleteText, { color: theme.background }]}>Delete</Text>
       </Pressable>
       <Animated.View
         style={{ transform: [{ translateX }] }}
@@ -63,12 +65,10 @@ const styles = StyleSheet.create({
     top: 0,
     bottom: 0,
     width: ACTION_WIDTH,
-    backgroundColor: '#ff3b30',
     alignItems: 'center',
     justifyContent: 'center',
   },
   deleteText: {
-    color: '#fff',
     fontWeight: 'bold',
   },
 });
