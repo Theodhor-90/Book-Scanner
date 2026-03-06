@@ -1,5 +1,5 @@
-import { useState, useEffect } from 'react';
-import { Alert } from 'react-native';
+import { useState, useEffect, useRef } from 'react';
+import { Alert, AppState } from 'react-native';
 import { Camera } from 'react-native-vision-camera';
 import type { CameraPermissionStatus } from 'react-native-vision-camera';
 
@@ -30,6 +30,22 @@ export function useCameraPermissionFlow(): {
         },
       ],
     );
+  }, []);
+
+  const appStateRef = useRef(AppState.currentState);
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (nextAppState) => {
+      if (nextAppState === 'active' && appStateRef.current !== 'active') {
+        const newStatus = Camera.getCameraPermissionStatus();
+        setPermissionStatus(newStatus);
+      }
+      appStateRef.current = nextAppState;
+    });
+
+    return () => {
+      subscription.remove();
+    };
   }, []);
 
   return { permissionStatus };
