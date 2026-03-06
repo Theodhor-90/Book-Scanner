@@ -1,0 +1,4 @@
+- **`package.json`** — Modified: added `"test": "jest"` script; added `jest`, `ts-jest`, `@types/jest` dev dependencies
+- **`jest.config.js`** — Created: ts-jest preset, node test environment, roots `__tests__/`
+- **`utils/isbn.ts`** — Created: exports `SCAN_COOLDOWN_MS` (3000), `isValidIsbn13`, `isValidIsbn10`, `normalizeToIsbn13`
+- **`__tests__/isbn.test.ts`** — Created: 13 tests covering ISBN-13 validation (valid, bad checksum, wrong length, non-digit, non-ISBN EAN-13), ISBN-10 validation (valid, bad checksum, X check digit, wrong length, non-digit), normalization (numeric and X check digit ISBN-10), cooldown constant
